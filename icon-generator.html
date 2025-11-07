@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finnish Alphabets AI - Icon Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0EA5E9 0%, #3B82F6 50%, #6366F1 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            max-width: 600px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+        
+        .icon-preview {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        canvas {
+            border-radius: 20%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        canvas:hover {
+            transform: scale(1.05);
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .size-label {
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+        
+        .info {
+            color: white;
+            opacity: 0.9;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇫🇮 Finnish Alphabets AI<br>Icon Generator</h1>
+        
+        <div class="icon-preview">
+            <div>
+                <canvas id="icon512" width="512" height="512"></canvas>
+                <div class="size-label">512x512 (xxxhdpi)</div>
+            </div>
+            <div>
+                <canvas id="icon192" width="192" height="192"></canvas>
+                <div class="size-label">192x192 (xxhdpi)</div>
+            </div>
+            <div>
+                <canvas id="icon96" width="96" height="96"></canvas>
+                <div class="size-label">96x96 (xhdpi)</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button onclick="downloadIcon('icon512', 512)">Download 512x512</button>
+            <button onclick="downloadIcon('icon192', 192)">Download 192x192</button>
+            <button onclick="downloadIcon('icon96', 96)">Download 96x96</button>
+            <button onclick="downloadAllIcons()">Download All Sizes</button>
+        </div>
+        
+        <div class="info">
+            <p><strong>Instructions:</strong></p>
+            <p>Click any button to download the app icon in different sizes.</p>
+            <p>Use these icons for your Android app launcher.</p>
+        </div>
+    </div>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const center = size / 2;
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#0EA5E9');
+            gradient.addColorStop(0.5, '#3B82F6');
+            gradient.addColorStop(1, '#6366F1');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Finnish flag colors overlay (subtle)
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.fillRect(0, size * 0.4, size, size * 0.2);
+            ctx.fillRect(size * 0.4, 0, size * 0.2, size);
+            
+            // Main letter "F"
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.5}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('F', center, center * 0.9);
+            
+            // Small "i" for Finnish
+            ctx.font = `bold ${size * 0.25}px Arial`;
+            ctx.fillStyle = '#14B8A6'; // Nordic Teal
+            ctx.fillText('i', center + size * 0.25, center * 0.7);
+            
+            // AI badge
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.9)'; // Pink
+            ctx.beginPath();
+            ctx.arc(size * 0.75, size * 0.25, size * 0.12, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.1}px Arial`;
+            ctx.fillText('AI', size * 0.75, size * 0.25);
+            
+            // Decorative elements
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = size * 0.02;
+            ctx.beginPath();
+            ctx.arc(center, center, size * 0.4, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        
+        function downloadIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = `finnish_alphabets_ai_${size}x${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        function downloadAllIcons() {
+            setTimeout(() => downloadIcon('icon512', 512), 100);
+            setTimeout(() => downloadIcon('icon192', 192), 300);
+            setTimeout(() => downloadIcon('icon96', 96), 500);
+        }
+        
+        // Draw icons on page load
+        window.onload = function() {
+            drawIcon(document.getElementById('icon512'));
+            drawIcon(document.getElementById('icon192'));
+            drawIcon(document.getElementById('icon96'));
+        };
+    </script>
+</body>
+</html>
